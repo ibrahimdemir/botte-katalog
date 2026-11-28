@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botte Kurumsal Sipariş Kataloğu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --cream:#F7F2E7; --paper:#FFFDF8; --olive:#4F5B1E; --olive-2:#5E6B22; --deep:#2F3A1C;
+    --ink:#2B3319; --muted:#5A6140; --line:#DDD5BC; --accent:#7A8734;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(247,242,231,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-family:Allura,cursive;font-size:46px;color:var(--olive-2);line-height:1;text-decoration:none}
+  .logo small{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.3em;color:var(--muted);margin-left:10px;vertical-align:middle}
+  .cart-btn{display:flex;align-items:center;gap:10px;background:var(--deep);color:var(--cream);border:0;border-radius:999px;padding:10px 18px;min-height:44px}
+  .cart-btn .count{background:var(--cream);color:var(--deep);border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px;font-weight:600;padding:0 6px}
+
+  .hero{padding:56px 0 28px;text-align:center}
+  .hero h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(38px,6vw,64px);margin:0;color:var(--deep);line-height:1.05}
+  .hero p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--muted);margin:12px 0 0}
+  .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+  .tag{border:1px solid var(--accent);color:var(--olive);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:500;background:var(--paper)}
+
+  .section-title{display:flex;align-items:center;gap:18px;margin:36px 0 22px}
+  .section-title span{flex:1;height:1px;background:var(--accent)}
+  .section-title h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:32px;margin:0;color:var(--deep);white-space:nowrap}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .card .img{aspect-ratio:4/5;background:#F1EBDD;overflow:hidden}
+  .card .img img{width:100%;height:100%;object-fit:cover;display:block}
+  .card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card h3{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:28px;margin:0;color:var(--deep);line-height:1.1}
+  .card .sub{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+  .price{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:30px;color:var(--olive);margin-top:auto;padding-top:6px}
+  .price.ask{font-size:20px;font-style:italic;font-weight:600}
+  .actions{display:flex;gap:10px;align-items:center;margin-top:6px}
+  .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .qty button{width:40px;height:44px;border:0;background:transparent;color:var(--deep);font-size:20px}
+  .qty button:hover{background:#EFE8D6}
+  .qty output{min-width:30px;text-align:center;font-weight:600}
+  .add{flex:1;min-height:44px;border:0;border-radius:8px;background:var(--olive);color:#fff;font-weight:600}
+  .add:hover{background:var(--deep)}
+  .add.done{background:var(--accent)}
+
+  .feature{display:grid;grid-template-columns:1.1fr 1fr;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .feature .img{min-height:360px}
+  .feature .img img{width:100%;height:100%;object-fit:cover;display:block}
+  .feature .body{padding:34px 34px 30px;display:flex;flex-direction:column;gap:10px}
+  .eyebrow{font-size:12px;letter-spacing:.28em;color:var(--muted);font-weight:600}
+  .feature h3{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:40px;margin:0;color:var(--deep);line-height:1.05}
+  .feature ul{margin:6px 0 0;padding-left:18px;color:var(--ink);line-height:1.8;font-size:15px}
+  @media (max-width:760px){.feature{grid-template-columns:1fr}.feature .img{min-height:0;aspect-ratio:1/1}.feature .body{padding:24px}}
+
+  footer{margin-top:56px;background:var(--deep);color:var(--cream);text-align:center;padding:26px 20px;font-family:'Cormorant Garamond',serif;font-size:20px}
+  footer a{color:var(--cream)}
+
+  /* Cart drawer */
+  .scrim{position:fixed;inset:0;background:rgba(30,36,16,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+  .scrim.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--paper);z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.15)}
+  .drawer.open{transform:none}
+  .drawer header{position:static;display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:68px;background:var(--paper)}
+  .drawer h2{font-family:'Cormorant Garamond',serif;font-size:30px;margin:0;color:var(--deep)}
+  .icon-btn{width:44px;height:44px;border:0;background:transparent;border-radius:8px;display:grid;place-items:center;color:var(--deep)}
+  .icon-btn:hover{background:#EFE8D6}
+  .lines{flex:1;overflow:auto;padding:8px 20px}
+  .line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+  .line img{width:64px;height:64px;object-fit:cover;border-radius:6px}
+  .line .n{font-weight:600;font-size:15px}
+  .line .p{font-size:13px;color:var(--muted)}
+  .line .qty button{width:34px;height:36px;font-size:17px}
+  .remove{border:0;background:none;color:#8A3B2E;font-size:13px;padding:6px 0;text-decoration:underline;text-align:left}
+  .empty{text-align:center;color:var(--muted);padding:48px 10px;font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic}
+  .summary{border-top:1px solid var(--line);padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px}
+  .total{display:flex;justify-content:space-between;align-items:baseline}
+  .total strong{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--olive)}
+  .note{font-size:12px;color:var(--muted);margin:0}
+  .primary{min-height:48px;border:0;border-radius:8px;background:var(--olive);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;text-decoration:none}
+  .primary:hover{background:var(--deep)}
+  .secondary{min-height:44px;border:1px solid var(--olive);border-radius:8px;background:transparent;color:var(--olive);font-weight:600}
+  .primary[aria-disabled="true"],.secondary:disabled{opacity:.45;pointer-events:none}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--deep);color:var(--cream);padding:12px 18px;border-radius:8px;opacity:0;transition:.2s;z-index:60;font-size:14px}
+  .toast.show{opacity:1;transform:translateX(-50%)}
+
+  /* Neden Botte */
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:32px;align-items:start}
+  .why{position:sticky;top:92px;max-height:calc(100vh - 110px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px 22px 12px;margin-top:36px}
+  .why summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:44px}
+  .why summary::-webkit-details-marker{display:none}
+  .why summary:focus-visible{outline:2px solid var(--olive);outline-offset:4px;border-radius:6px}
+  .why .chev{color:var(--olive);transition:transform .2s}
+  .why[open] .chev{transform:rotate(180deg)}
+  .why:not([open]){padding-bottom:22px}
+  .why h2{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:32px;margin:0;color:var(--deep)}
+  .why ol{margin-top:6px}
+  .why ol{margin:0;padding:0;list-style:none}
+  .why li{position:relative;padding:12px 0 12px 40px;border-top:1px solid var(--line)}
+  .why li:first-child{border-top:0}
+  .why li:before{content:"";position:absolute;left:0;top:10px;width:30px;height:30px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 9 C18 5 22 3 26 3' stroke='%236B5A3A' stroke-width='1.6' fill='none' stroke-linecap='round'/><path d='M21 4.5 C24 2 29 2.5 30 4 C28 6.5 24 7 21 4.5Z' fill='%236E7F3A'/><ellipse cx='14' cy='19' rx='8' ry='10.5' transform='rotate(-18 14 19)' fill='%237A8734'/><ellipse cx='11.5' cy='15' rx='2.4' ry='3.6' transform='rotate(-18 11.5 15)' fill='%23B9C46A' opacity='.75'/></svg>") center/contain no-repeat}
+  .why strong{display:block;font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.2;color:var(--deep)}
+  .why span{display:block;font-size:13.5px;line-height:1.55;color:var(--muted);margin-top:4px}
+  @media (max-width:1060px){.layout{grid-template-columns:1fr}.why{position:static;max-height:none;order:-1}}
+
+  .idea-head{margin:26px 0 4px}
+  .idea-head .section-title{margin:0 0 8px}
+  .idea-note{margin:0;text-align:center;font-size:14px;font-style:italic;color:var(--muted)}
+  .lab{margin:26px auto 0;max-width:920px;background:var(--deep);color:var(--cream);border-radius:12px;padding:18px 18px 16px}
+  .hero .lab-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:22px;margin:0 0 12px;color:var(--cream)}
+  .lab-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .lab-item{padding:4px 10px}
+  .lab-item+.lab-item{border-left:1px solid rgba(247,242,231,.22)}
+  .lab-v{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:38px;line-height:1;color:#C9D67A}
+  .lab-v small{font-size:17px;font-weight:500}
+  .lab-n{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:21px;margin-top:6px}
+  .lab-r{font-size:11px;font-weight:600;letter-spacing:.12em;color:#D9A85E;margin-top:3px}
+  .lab-d{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:#DCD6C3;margin-top:4px}
+  .lab-foot{font-size:12px;letter-spacing:.12em;color:#DCD6C3;margin-top:12px}
+  @media (max-width:640px){.lab-grid{grid-template-columns:repeat(2,1fr);row-gap:14px}.lab-item:nth-child(3){border-left:0}.lab-v{font-size:32px}}
+  .lead-note{display:flex;align-items:center;gap:10px;margin:-8px 0 18px;padding:10px 14px;background:#F3E9D2;border:1px solid #E0CFA6;border-left:4px solid #8A5A1E;border-radius:8px;color:#5C3F14;font-size:14px;line-height:1.45}
+  .lead-note svg{flex:none;color:#8A5A1E}
+  .content{min-width:0}
+  @media (max-width:640px){.section-title h2{white-space:normal;text-align:center;font-size:26px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Botte<small>OLIVE OIL</small></a>
+    <button class="cart-btn" id="openCart" aria-label="Sepeti aç">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
+      Sepet <span class="count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <h1>Zeytinyağlarımız</h1>
+    <p>Sofralara lezzet. Güzel günlere eşlik.</p>
+    <div class="tags">
+      <span class="tag">Naturel Sızma</span><span class="tag">Erken Hasat</span><span class="tag">Soğuk Sıkım</span>
+    </div>
+    <div class="lab" aria-label="2026 Hasadı Analiz Değerleri">
+      <p class="lab-title">2026 Hasadı Analiz Değerleri</p>
+      <div class="lab-grid">
+        <div class="lab-item"><div class="lab-v">%0,25</div><div class="lab-n">Asitlik</div><div class="lab-r">YASAL SINIR %0,8</div><div class="lab-d">Sağlam zeytin, hızlı sıkım</div></div>
+        <div class="lab-item"><div class="lab-v">271<small> mg/kg</small></div><div class="lab-n">Polifenol</div><div class="lab-r">ORTALAMA 100 – 250</div><div class="lab-d">Boğazdaki yakıcılığın kaynağı</div></div>
+        <div class="lab-item"><div class="lab-v">%74,5</div><div class="lab-n">Oleik Asit</div><div class="lab-r">OMEGA-9</div><div class="lab-d">Isıya dayanıklı yapı</div></div>
+        <div class="lab-item"><div class="lab-v">2,01</div><div class="lab-n">Peroksit</div><div class="lab-r">YASAL SINIR 20</div><div class="lab-d">Taze, oksitlenmemiş</div></div>
+      </div>
+      <div class="lab-foot">Erken Hasat · Soğuk Sıkım · Akredite laboratuvar analizi</div>
+    </div>
+  </section>
+  <div class="layout"><div class="content">
+
+  <div class="section-title"><span></span><h2>Her sofraya bir Botte</h2><span></span></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="section-title"><span></span><h2>Opsiyonel Kutulama</h2><span></span></div>
+  <div class="lead-note" role="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Hatırlatma:</strong> Kutuların hazırlanması uzun sürdüğü için siparişinizi <strong>en az 25 gün önceden</strong> vermeniz gerekir.</span></div>
+  <div id="packaging"></div>
+
+
+  <div class="section-title"><span></span><h2>Hediyelik Setler</h2><span></span></div>
+  <div class="lead-note" role="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Hatırlatma:</strong> Hediye setlerinin hazırlanması uzun sürdüğü için siparişinizi <strong>en az 25 gün önceden</strong> vermeniz gerekir.</span></div>
+  <div id="feature"></div>
+
+  <div class="section-title"><span></span><h2>İş Ortağımız Nebia'dan Seçtiklerimiz</h2><span></span></div>
+  <div class="grid" id="grid2"></div>
+  <div id="nebiaSets" style="display:grid;gap:22px;margin-top:22px"></div>
+  </div>
+  <details class="why" id="why" open>
+    <summary><h2 id="whyTitle">Neden Botte?</h2><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <ol>
+      <li><strong>Aynı bahçeyi, aynı ağaçları tanıyoruz.</strong><span>Botte’de zeytinyağı, kaynağını bildiğimiz ağaçlardan başlar.</span></li>
+      <li><strong>Her hasat yılı farklıdır; bunu saklamıyoruz.</strong><span>Kendi ağaçlarımızın verimi yıldan yıla değişebilir. Bizim için önemli olan, o yılın ürününü olduğu gibi anlatmak.</span></li>
+      <li><strong>Üretimimizi hasadımız belirler.</strong><span>Sınırlı üretim yapıyoruz; ürün miktarımızı bahçenin ve sezonun gerçek verimi belirliyor.</span></li>
+      <li><strong>Bahçemize sezon boyunca emek veriyoruz.</strong><span>Sulama ve ağaç bakımı, verim kadar ağacın sağlığını gözeten üretim anlayışımızın parçası.</span></li>
+      <li><strong>Zararlı mücadelesini ihtiyaç kadar ve kontrollü yürütüyoruz.</strong><span>Verimi artırmak için rutin ilaçlama yapmıyor; zararlı mücadelesini mevzuata uygun ve kayıtlı şekilde yürütüyoruz.</span></li>
+      <li><strong>Kaynağını bilmediğimiz yağı almıyoruz.</strong><span>İşletmelere yönelik tedarikte de kendi bahçemizden veya tanıdığımız komşu üreticilerin bildiğimiz bahçelerinden gelen ürünü tercih ediyoruz.</span></li>
+      <li><strong>Büyük hacimden önce, tanıdığımız üretim geliyor.</strong><span>Botte butik ölçekte çalışır; ürün miktarımızı büyütmek için kaynağı belirsiz yağlarla stoğu tamamlamayız.</span></li>
+      <li><strong>Bu işe ailemizin sofrası için başladık.</strong><span>Botte’nin çıkış noktası, kendi ailemize sunacağımız yağı özenle üretmekti.</span></li>
+      <li><strong>Kaliteyi tek bir rakama indirmiyoruz.</strong><span>İyi yağ; doğru sınıf, uygun analiz, temiz duyusal profil, bilinen kaynak ve doğru saklama koşullarının bir araya gelmesidir.</span></li>
+    </ol>
+  </details>
+  </div>
+</main>
+
+<footer>Botte Naturel Sızma Zeytinyağı · <a href="https://www.bottezeytin.com">www.bottezeytin.com</a></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Sepet" aria-hidden="true">
+  <header>
+    <h2>Sepetiniz</h2>
+    <button class="icon-btn" id="closeCart" aria-label="Sepeti kapat">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </header>
+  <div class="lines" id="lines"></div>
+  <div class="summary">
+    <div class="total"><span>Toplam adet</span><strong id="total">0</strong></div>
+    <p class="note">Fiyat bilgisi siparişinizle birlikte size iletilecektir.</p>
+    <a class="primary" id="waBtn" href="#" aria-disabled="true">WhatsApp ile sipariş ver</a>
+    <button class="secondary" id="copyBtn" disabled>Sipariş özetini kopyala</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// Ürünler (fiyatsız sipariş kataloğu)
+const PRODUCTS = [
+  { id:'250', name:'250 ml Şişe', sub:'Cam şişe · Erken hasat, soğuk sıkım', img:'img/p250.jpg?v=20261128' },
+  { id:'500', name:'500 ml Şişe', sub:'Cam şişe · Erken hasat, soğuk sıkım', img:'img/p500.jpg?v=20261128' },
+  { id:'750', name:'750 ml Şişe', sub:'Cam şişe · Erken hasat, soğuk sıkım', img:'img/p750.jpg?v=20261128' },
+  { id:'5l',  name:'5 Litre Teneke', sub:'Teneke · Erken hasat, soğuk sıkım', img:'img/p5l.jpg?v=20261128' },
+];
+const GIFT = { id:'set', name:'Botte Kahvaltı Keyfi 1', img:'img/set.jpg?v=20261116b',
+  items:['500 ml Botte Naturel Sızma Zeytinyağı','Yeşil zeytin','El yapımı nar reçeli','Seramik kase','Not kartı'] };
+
+const PACK = { id:'kraft-kutu', name:'Kraft Silindir Hediye Kutusu', img:'img/kraft-kutu.jpg?v=20261118', eyebrow:'OPSİYONEL · ŞİŞE İÇİN KUTU',
+  intro:'Botte şişenizi doğal kraft silindir kutuda gönderin; hediye için ya da şişeyi korumak için. Seçenekler:',
+  items:['500 ml şişe için kraft silindir kutu','750 ml şişe için kraft silindir kutu','Kutu içinde şişeyi sabitleyen iç destek parçaları'] };
+const MARMALADES = [
+  { id:'m-kiraz', name:'Chia Tohumlu Kiraz Marmelatı', sub:'Nebia · Kiraz, elma ve chia tohumu; rafine şeker kullanılmadan hazırlanır.', img:'img/m-kiraz.jpg?v=20261116b' },
+  { id:'m-portakal', name:'Doğal Portakallı Elma Marmelatı', sub:'Nebia · Elma ve portakal, baharatlarla yavaş ateşte pişirilir.', img:'img/m-portakal.jpg?v=20261116b' },
+  { id:'s-elma', name:'Doğal Elma Suyu Sirkesi', sub:'Nebia · Saf elma suyundan, meşe fıçıda doğal fermantasyonla olgunlaştırılır.', img:'img/s-elma.jpg?v=20261116b' },
+  { id:'s-alic', name:'Doğal Alıç Sirkesi', sub:'Nebia · Yabani alıç meyvesinden, meşe fıçıda doğal fermantasyonla elde edilir.', img:'img/s-alic.jpg?v=20261116b' },
+  { id:'c-kekik', name:'Tıbbi Kekik Çayı', sub:'Nebia · Kurutulmuş kekik yaprağından aromatik bitki çayı.', img:'img/c-kekik.jpg?v=20261116b' },
+  { id:'c-lavanta', name:'Lavanta Çayı', sub:'Nebia · Kurutulmuş lavanta çiçeğinden bitki çayı.', img:'img/c-lavanta.jpg?v=20261116b' },
+];
+const GIFT2 = { id:'yilbasi', name:'Botte Özel Gün Hediye Kutusu', img:'img/yilbasi.jpg?v=20261116b', eyebrow:'YILBAŞI · YENİ YIL HEDİYESİ',
+  intro:'Özel günlerde dağıtmak için mini sunum. Setin içeriği:',
+  items:['100 ml Botte Naturel Sızma Zeytinyağı','Kurdeleli Botte hediye kutusu','Özel gün etiketi ve not kartı'] };
+const GIFT3 = { id:'sofra', name:'Botte Kahvaltı Keyfi 1', img:'img/kahvalti2.jpg?v=20261116b', eyebrow:'HEDİYE SETİ · BOTTE & NEBİA',
+  intro:'Güne güzel bir başlangıç. Setin içeriği:',
+  items:['500 ml Botte Naturel Sızma Zeytinyağı','Nebia Doğal Portakallı Elma Marmelatı','Yeşil zeytin','Seramik kase','Botte hediye kutusu ve not kartı'] };
+const GIFT4 = { id:'kahvalti3', name:'Botte Kahvaltı Keyfi 2', img:'img/kahvalti3.jpg?v=20261116b', eyebrow:'HEDİYE SETİ · BOTTE & NEBİA',
+  intro:'Güne güzel bir başlangıç. Setin içeriği:',
+  items:['500 ml Botte Naturel Sızma Zeytinyağı','Nebia Chia Tohumlu Kiraz Marmelatı','Yeşil zeytin','Seramik kase','Botte hediye kutusu ve not kartı'] };
+const MORE_SETS = [
+  { id:'set07', name:'Botte Büyük Sofra Seti', img:'img/set07.jpg?v=20261116b', eyebrow:'HEDİYE SETİ · BOTTE & NEBİA', intro:'Zeytinyağı, iki sirke ve iki bitki çayıyla en kapsamlı set. Setin içeriği:', items:['750 ml Botte Naturel Sızma Zeytinyağı', 'Nebia Üzüm Sirkesi', 'Nebia Alıç Sirkesi', 'Nebia Kekik bitki çayı', 'Nebia Lavanta bitki çayı', 'Kurdeleli Botte hediye kutusu'] }
+];
+const GIFT_Y500 = { id:'yilbasi500', name:'Botte 500ml Hediye Kutusu', img:'img/yilbasi500.jpg?v=20261118', eyebrow:'YILBAŞI · YENİ YIL HEDİYESİ',
+  intro:'Kurdeleli yılbaşı kutusunda tek şişe Botte. Setin içeriği:',
+  items:['500 ml Botte Naturel Sızma Zeytinyağı','Yeşil hediye kutusu, kırmızı-yeşil kurdele ve yılbaşı süsü','Kişisel not yazılabilen kart'] };
+const GIFT_K4 = { id:'kahvalti4', name:'Botte Kahvaltı Keyfi', img:'img/kahvalti4.jpg?v=20261118', eyebrow:'HEDİYE SETİ · BOTTE & NEBİA',
+  intro:'Güne güzel bir başlangıç. Setin içeriği:',
+  items:['250 ml Botte Naturel Sızma Zeytinyağı','Nebia Portakallı Elma Marmelatı (250 g)','Botte hediye kutusu ve not kartı'] };
+const GIFTS = [GIFT_Y500, GIFT2, GIFT_K4, GIFT3, GIFT4, ...MORE_SETS];
+const ALL = [...PRODUCTS, PACK, ...MARMALADES, ...GIFTS];
+const byId = Object.fromEntries(ALL.map(p => [p.id, p]));
+
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem('botte-siparis-cart') || '{}') || {}; } catch (e) { cart = {}; }
+for (const k of Object.keys(cart)) if (!byId[k]) delete cart[k];
+const save = () => { try { localStorage.setItem('botte-siparis-cart', JSON.stringify(cart)); } catch (e) {} };
+const picked = {}; // seçili adet (kart üzerindeki)
+
+function qtyControl(id, val, onChange, label) {
+  const wrap = document.createElement('div'); wrap.className = 'qty';
+  const minus = document.createElement('button'); minus.type='button'; minus.textContent='−'; minus.setAttribute('aria-label', label + ' adedini azalt');
+  const out = document.createElement('output'); out.textContent = val;
+  const plus = document.createElement('button'); plus.type='button'; plus.textContent='+'; plus.setAttribute('aria-label', label + ' adedini artır');
+  minus.onclick = () => onChange(-1, out); plus.onclick = () => onChange(1, out);
+  wrap.append(minus, out, plus); return wrap;
+}
+
+function addButton(p) {
+  picked[p.id] = 1;
+  const actions = document.createElement('div'); actions.className = 'actions';
+  const q = qtyControl(p.id, 1, (d, out) => { picked[p.id] = Math.max(1, Math.min(99, picked[p.id] + d)); out.textContent = picked[p.id]; }, p.name);
+  const add = document.createElement('button'); add.type='button'; add.className='add'; add.textContent='Sepete ekle';
+  add.onclick = () => {
+    cart[p.id] = Math.min(99, (cart[p.id] || 0) + picked[p.id]); save(); renderCart();
+    add.textContent = 'Eklendi ✓'; add.classList.add('done');
+    toast(`${picked[p.id]} × ${p.name} sepete eklendi`);
+    setTimeout(() => { add.textContent = 'Sepete ekle'; add.classList.remove('done'); }, 1400);
+  };
+  actions.append(q, add); return actions;
+}
+
+function renderProducts() {
+  for (const [gid, list] of [['grid', PRODUCTS], ['grid2', MARMALADES]]) {
+  const grid = document.getElementById(gid);
+  for (const p of list) {
+    const card = document.createElement('article'); card.className = 'card';
+    card.innerHTML = `<div class="img"><img src="${p.img}" alt="Botte ${p.name}" loading="lazy"></div>
+      <div class="body"><h3>${p.name}</h3><p class="sub">${p.sub}</p>
+      </div>`;
+    card.querySelector('.body').append(addButton(p));
+    grid.append(card);
+  }
+  }
+  { const G = PACK; const el = document.createElement('article'); el.className = 'feature';
+    el.innerHTML = `<div class="img"><img src="${G.img}" alt="${G.name}" loading="lazy"></div>
+      <div class="body"><div class="eyebrow">${G.eyebrow}</div><h3>${G.name}</h3><p class="sub" style="font-size:15px">${G.intro}</p>
+      <ul>${G.items.map(i => `<li>${i}</li>`).join('')}</ul>
+      ${'price' in G ? `<div class="price ${G.price==null?'ask':''}">${priceText(G)}</div>` : ''}</div>`;
+    el.querySelector('.body').append(addButton(G)); document.getElementById('packaging').append(el); }
+  const f = document.getElementById('feature');
+  f.style.display='grid'; f.style.gap='22px';
+  for (const G of GIFTS) {
+  if (G === GIFT3) {
+    const h = document.createElement('div'); h.className = 'idea-head';
+    h.innerHTML = '<div class="section-title"><span></span><h2>İlave Set Fikirleri</h2><span></span></div><p class="idea-note">Aşağıdaki setler fikir amaçlı üretilmiştir.</p>';
+    f.append(h);
+  }
+  const el = document.createElement('article'); el.className = 'feature';
+  el.innerHTML = `<div class="img"><img src="${G.img}" alt="${G.name}" loading="lazy"></div>
+    <div class="body"><div class="eyebrow">${G.eyebrow || 'ÖZEL GÜNLER · KURUMSAL HEDİYE'}</div>
+    <h3>${G.name}</h3><p class="sub" style="font-size:15px">${G.intro || 'Güne güzel bir başlangıç. Setin içeriği:'}</p>
+    <ul>${G.items.map(i => `<li>${i}</li>`).join('')}</ul>
+    </div>`;
+  el.querySelector('.body').append(addButton(G));
+  (MORE_SETS.includes(G) ? document.getElementById('nebiaSets') : f).append(el);
+  }
+}
+
+function renderCart() {
+  const ids = Object.keys(cart).filter(k => cart[k] > 0);
+  const count = ids.reduce((s, k) => s + cart[k], 0);
+  document.getElementById('cartCount').textContent = count;
+  const lines = document.getElementById('lines'); lines.innerHTML = '';
+  if (!ids.length) lines.innerHTML = '<div class="empty">Sepetiniz şimdilik boş.</div>';
+  for (const id of ids) {
+    const p = byId[id]; const q = cart[id];
+    const row = document.createElement('div'); row.className = 'line';
+    row.innerHTML = `<img src="${p.img}" alt=""><div><div class="n">${p.name}</div>
+      <div class="p">${q} adet</div></div>`;
+    const right = document.createElement('div'); right.style.display='flex'; right.style.flexDirection='column'; right.style.alignItems='flex-end';
+    right.append(qtyControl(id, q, (d) => { cart[id] = Math.max(0, Math.min(99, cart[id] + d)); if (!cart[id]) delete cart[id]; save(); renderCart(); }, p.name));
+    const rm = document.createElement('button'); rm.type='button'; rm.className='remove'; rm.textContent='Kaldır';
+    rm.onclick = () => { delete cart[id]; save(); renderCart(); };
+    right.append(rm); row.append(right); lines.append(row);
+  }
+  document.getElementById('total').textContent = count;
+  const wa = document.getElementById('waBtn'), cp = document.getElementById('copyBtn');
+  if (ids.length) {
+    wa.href = 'https://wa.me/?text=' + encodeURIComponent(summary());
+    wa.setAttribute('aria-disabled', 'false'); wa.target = '_blank'; wa.rel = 'noopener'; cp.disabled = false;
+  } else { wa.href = '#'; wa.setAttribute('aria-disabled', 'true'); cp.disabled = true; }
+}
+
+function summary() {
+  const ids = Object.keys(cart).filter(k => cart[k] > 0);
+  const rows = ids.map(id => `• ${cart[id]} × ${byId[id].name}`);
+  return ['Merhaba, Botte siparişi vermek istiyorum:', ...rows].join('\n');
+}
+
+function openCart(o) {
+  document.getElementById('drawer').classList.toggle('open', o);
+  document.getElementById('drawer').setAttribute('aria-hidden', String(!o));
+  document.getElementById('scrim').classList.toggle('open', o);
+}
+let tt; function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 1800); }
+
+document.getElementById('openCart').onclick = () => openCart(true);
+document.getElementById('closeCart').onclick = () => openCart(false);
+document.getElementById('scrim').onclick = () => openCart(false);
+document.getElementById('copyBtn').onclick = async () => {
+  try { await navigator.clipboard.writeText(summary()); toast('Sipariş özeti kopyalandı'); }
+  catch (e) { toast('Kopyalanamadı — özeti elle seçip kopyalayın'); }
+};
+document.addEventListener('keydown', e => { if (e.key === 'Escape') openCart(false); });
+
+try{ if (window.matchMedia('(max-width:1060px)').matches) document.getElementById('why').open=false; }catch(e){}
+renderProducts(); renderCart();
+</script>
+</body>
+</html>
