@@ -366,11 +366,6 @@ function renderProducts() {
   const f = document.getElementById('feature');
   f.style.display='grid'; f.style.gap='22px';
   for (const G of GIFTS) {
-  if (G === GIFT3) {
-    const h = document.createElement('div'); h.className = 'idea-head';
-    h.innerHTML = '<div class="section-title"><span></span><h2>İlave Set Fikirleri</h2><span></span></div><p class="idea-note">Aşağıdaki setler fikir amaçlı üretilmiştir.</p>';
-    f.append(h);
-  }
   const el = document.createElement('article'); el.className = 'feature';
   el.innerHTML = `<div class="img"><img src="${G.img}" alt="${G.name}" loading="lazy"></div>
     <div class="body"><div class="eyebrow">${G.eyebrow || 'ÖZEL GÜNLER · KURUMSAL HEDİYE'}</div>
