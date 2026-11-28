@@ -130,6 +130,56 @@
   .lead-note svg{flex:none;color:#8A5A1E}
   .content{min-width:0}
   @media (max-width:640px){.section-title h2{white-space:normal;text-align:center;font-size:26px}}
+
+  /* Kompakt görünüm */
+  .bar{height:60px}.logo{font-size:38px}
+  .hero{padding:26px 0 10px}.hero h1{font-size:clamp(30px,4.5vw,44px)}.hero p{font-size:18px;margin-top:6px}
+  .tags{margin-top:12px}.tag{padding:4px 11px;font-size:12px}
+  .lab{margin-top:16px;padding:12px 14px 10px}.hero .lab-title{font-size:18px;margin-bottom:8px}
+  .lab-v{font-size:30px}.lab-n{font-size:17px;margin-top:4px}.lab-d{font-size:14px}.lab-foot{margin-top:8px}
+  .section-title{margin:26px 0 14px;gap:14px}.section-title h2{font-size:25px}
+  .lead-note{margin:-4px 0 12px;padding:8px 12px;font-size:13px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+  .card .img{aspect-ratio:1/1}
+  .card .body{padding:12px 12px 14px;gap:6px}
+  .card h3{font-size:21px}.card .sub{font-size:12px;line-height:1.4}
+  .actions{gap:6px;margin-top:4px}
+  .qty button{width:32px;height:38px;font-size:18px}.qty output{min-width:34px;font-size:14px}
+  .add{min-height:38px;font-size:14px}
+  .min-note{font-size:10.5px;margin-top:4px}
+  .feature{grid-template-columns:260px 1fr}
+  .feature .img{min-height:0;height:100%}
+  .feature .body{padding:18px 22px;gap:6px}
+  .eyebrow{font-size:10.5px}
+  .feature h3{font-size:28px}
+  .feature ul{font-size:14px;line-height:1.55;margin-top:2px}
+  .feature .sub{font-size:14px !important}
+  .feature .actions{max-width:320px}
+  .card .actions{flex-direction:column;align-items:stretch}
+  .card .qty{justify-content:space-between}
+  .why{padding:16px 18px 8px;margin-top:26px}.why h2{font-size:26px}
+  .why li{padding:9px 0 9px 34px}.why li:before{width:24px;height:24px;top:9px}
+  .why strong{font-size:17px}.why span{font-size:12.5px}
+  footer{margin-top:36px;padding:18px 20px;font-size:18px}
+  @media (max-width:760px){
+    .feature{grid-template-columns:120px 1fr}
+    .feature .img{aspect-ratio:auto;min-height:0}
+    .feature .body{padding:12px 14px}
+    .feature h3{font-size:21px}
+    .feature ul{font-size:12.5px;padding-left:16px}
+    .feature .sub{font-size:12.5px !important}
+    .eyebrow{font-size:9.5px;letter-spacing:.18em}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 12px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .card h3{font-size:18px}.card .sub{font-size:11.5px}
+    .card .actions{flex-direction:column;align-items:stretch}
+    .card .qty{justify-content:space-between}
+    .section-title h2{font-size:22px}
+    .hero p{font-size:16px}
+    .lab-v{font-size:26px}.lab-d{font-size:13px}
+  }
 </style>
 </head>
 <body>
