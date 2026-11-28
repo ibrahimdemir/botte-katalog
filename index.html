@@ -180,6 +180,19 @@
     .hero p{font-size:16px}
     .lab-v{font-size:26px}.lab-d{font-size:13px}
   }
+  .head-actions{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px 0}
+  .contact-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--paper);color:var(--deep);border:1px solid var(--accent);border-radius:999px;padding:5px 14px;min-height:34px;font-size:13px;font-weight:600}
+  .contact-btn:hover{background:#EFE8D6}
+  .contact{position:fixed;inset:0;display:none;place-items:center;z-index:70;background:rgba(30,36,16,.5);padding:20px}
+  .contact.open{display:grid}
+  .contact-card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:34px 30px 30px;text-align:center;width:min(520px,100%);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  .contact-card .logo{font-size:64px;display:block}
+  .contact-card h2{font-family:'Cormorant Garamond',serif;font-size:28px;margin:6px 0 4px;color:var(--deep)}
+  .contact-card p{margin:0 0 18px;color:var(--muted);font-size:14px}
+  .mail-big{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:16px 18px;border-radius:12px;background:var(--deep);color:var(--cream);text-decoration:none;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(22px,5.5vw,32px);word-break:break-all}
+  .mail-big:hover{background:var(--olive)}
+  .contact-card .icon-btn{position:absolute;top:10px;right:10px}
+  .bar{height:auto;min-height:60px}
 </style>
 </head>
 <body>
@@ -187,12 +200,25 @@
 <header>
   <div class="wrap bar">
     <a class="logo" href="#top">Botte<small>OLIVE OIL</small></a>
+    <div class="head-actions">
     <button class="cart-btn" id="openCart" aria-label="Sepeti aç">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
       Sepet <span class="count" id="cartCount">0</span>
     </button>
+    <button class="contact-btn" id="openContact" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> İletişim</button>
+    </div>
   </div>
 </header>
+
+<div class="contact" id="contact" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+  <div class="contact-card">
+    <button class="icon-btn" id="closeContact" aria-label="İletişim penceresini kapat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <span class="logo">Botte</span>
+    <h2 id="contactTitle">İletişim</h2>
+    <p>Kurumsal siparişleriniz ve sorularınız için bize yazın.</p>
+    <a class="mail-big" href="mailto:ibrahim@bottezeytin.com"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>ibrahim@bottezeytin.com</span></a>
+  </div>
+</div>
 
 <main class="wrap" id="top">
   <section class="hero">
@@ -414,13 +440,18 @@ function openCart(o) {
 let tt; function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 1800); }
 
 document.getElementById('openCart').onclick = () => openCart(true);
+const contactEl = document.getElementById('contact');
+const openContact = o => { contactEl.classList.toggle('open', o); if (o) contactEl.querySelector('.mail-big').focus(); };
+document.getElementById('openContact').onclick = () => openContact(true);
+document.getElementById('closeContact').onclick = () => openContact(false);
+contactEl.onclick = e => { if (e.target === contactEl) openContact(false); };
 document.getElementById('closeCart').onclick = () => openCart(false);
 document.getElementById('scrim').onclick = () => openCart(false);
 document.getElementById('copyBtn').onclick = async () => {
   try { await navigator.clipboard.writeText(summary()); toast('Sipariş özeti kopyalandı'); }
   catch (e) { toast('Kopyalanamadı — özeti elle seçip kopyalayın'); }
 };
-document.addEventListener('keydown', e => { if (e.key === 'Escape') openCart(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { openCart(false); openContact(false); } });
 
 try{ if (window.matchMedia('(max-width:1060px)').matches) document.getElementById('why').open=false; }catch(e){}
 renderProducts(); renderCart();
