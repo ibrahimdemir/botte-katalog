@@ -468,7 +468,7 @@ function renderCart() {
   document.getElementById('total').textContent = count;
   const wa = document.getElementById('waBtn'), cp = document.getElementById('copyBtn');
   if (ids.length) {
-    wa.href = 'https://wa.me/?text=' + encodeURIComponent(summary());
+    wa.href = 'https://wa.me/905323741435?text=' + encodeURIComponent('Merhaba, Botte Kurumsal Sipariş Kataloğu üzerinden ulaşıyorum. Sipariş vermek istiyorum.');
     wa.setAttribute('aria-disabled', 'false'); wa.target = '_blank'; wa.rel = 'noopener'; cp.disabled = false;
   } else { wa.href = '#'; wa.setAttribute('aria-disabled', 'true'); cp.disabled = true; }
 }
